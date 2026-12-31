@@ -12,7 +12,6 @@ A lightweight **Vanilla+** Fabric mod for **Minecraft 26.4.1** bringing physical
 - **Physical Gameplay Interactions:**
   - Deflects airborne projectiles (arrows, tridents) proportionally to local wind.
   - Gently pushes boats on open water and tumbles exposed dropped items during storms.
-  - Strong gales push exposed, non-crouching survival players.
   - Bends campfire smoke plumes downwind and slants rain/snow curtains diagonally.
 - **Light, Shader-Friendly Ambient Effects:** Thin translucent wind streaks at high speeds, canopy leaf gusts & tall grass rustles with directional ambient sound, snow/sand ground drift, and respect for vanilla **Particles** Video Settings (`All` / `Decreased` / `Minimal`).
 
@@ -74,7 +73,7 @@ Generated automatically on first launch and sanitized on load:
 | `enableWindPhysics` | `true` | Master toggle for physical wind forces |
 | `enableArrowWind` | `true` | Deflect airborne arrows & tridents in wind |
 | `enableBoatWind` | `true` | Push boats drifting on open water |
-| `enableStormEntityPush` | `true` | Push exposed players & loose items during strong storms |
+| `enableStormEntityPush` | `true` | Push exposed dropped items across open ground during strong storms |
 | `enableSeasonSnow` | `true` | Enable Winter snow & freezing across precipitation biomes |
 | `enableSpringThaw` | `true` | Naturally melt open-sky snow layers and ice after Winter |
 | `enableCropModifiers` | `true` | Apply seasonal crop growth rates (with sheltered farm protection) |

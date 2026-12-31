@@ -8,7 +8,6 @@ import dev.suneater.windseasons.season.SeasonRuntime;
 import dev.suneater.windseasons.wind.WindSimulation;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -114,38 +113,12 @@ public final class WindSeasonManager {
 	}
 
 	private void tickStormEntityPush(ServerLevel level) {
-		double globalStrength = wind.effectiveStrength();
-		if (globalStrength < 0.35) {
+		if ((tickCounter % 3) != 0 || wind.effectiveStrength() < 0.35) {
 			return;
 		}
 
-		boolean scanItemsThisTick = (tickCounter % 3) == 0;
 		List<ServerPlayer> players = level.players();
 		for (ServerPlayer player : players) {
-			if (globalStrength >= 0.62
-				&& !player.isCreative()
-				&& !player.isSpectator()
-				&& !player.getAbilities().flying
-				&& !player.isShiftKeyDown()
-				&& !player.isInWater()
-				&& !player.isPassenger()
-			) {
-				if (WindApi.sampleWind(level, player.getX(), player.getY() + 1.0, player.getZ(), tmpWind)
-					&& tmpWind[2] >= 0.58
-				) {
-					double excess = (tmpWind[2] - 0.52) * 0.030;
-					double invLen = 1.0 / tmpWind[2];
-					double px = tmpWind[0] * invLen * excess;
-					double pz = tmpWind[1] * invLen * excess;
-					player.push(px, 0.0, pz);
-					player.connection.send(new ClientboundSetEntityMotionPacket(player));
-				}
-			}
-
-			if (!scanItemsThisTick) {
-				continue;
-			}
-
 			// Loose dropped items blow across open ground and tumble in strong storms (scanned every 3 ticks)
 			AABB box = player.getBoundingBox().inflate(24.0, 12.0, 24.0);
 			List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, box);
