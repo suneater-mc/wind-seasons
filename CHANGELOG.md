@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1+26.4.1
+- Removed storm wind push/drag on players for smoother movement during strong gales (wind physics on dropped items, arrows/tridents, boats, campfire smoke, and slanted rain/snow remain intact).
+- Minor server tick optimization by skipping `tickStormEntityPush` on non-item-scan ticks.
+
 ## 1.0.0+26.4.1
 Initial release of **Wind & Seasons** for Minecraft `26.4.1` (Fabric).
 
