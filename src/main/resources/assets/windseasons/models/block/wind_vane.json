@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "vane": "windseasons:block/wind_vane",
+    "particle": "windseasons:block/wind_vane"
+  },
+  "elements": [
+    {
+      "name": "base_plate",
+      "from": [5, 0, 5],
+      "to": [11, 2, 11],
+      "faces": {
+        "north": { "uv": [0, 12, 6, 14], "texture": "#vane" },
+        "east": { "uv": [0, 12, 6, 14], "texture": "#vane" },
+        "south": { "uv": [0, 12, 6, 14], "texture": "#vane" },
+        "west": { "uv": [0, 12, 6, 14], "texture": "#vane" },
+        "up": { "uv": [0, 10, 6, 16], "texture": "#vane" },
+        "down": { "uv": [0, 10, 6, 16], "texture": "#vane", "cullface": "down" }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [7, 2, 7],
+      "to": [9, 13, 9],
+      "faces": {
+        "north": { "uv": [6, 2, 8, 13], "texture": "#vane" },
+        "east": { "uv": [6, 2, 8, 13], "texture": "#vane" },
+        "south": { "uv": [6, 2, 8, 13], "texture": "#vane" },
+        "west": { "uv": [6, 2, 8, 13], "texture": "#vane" },
+        "up": { "uv": [6, 2, 8, 4], "texture": "#vane" }
+      }
+    },
+    {
+      "name": "compass_cross_ew",
+      "from": [3, 9, 7.5],
+      "to": [13, 10, 8.5],
+      "faces": {
+        "north": { "uv": [0, 8, 10, 9], "texture": "#vane" },
+        "east": { "uv": [0, 8, 1, 9], "texture": "#vane" },
+        "south": { "uv": [0, 8, 10, 9], "texture": "#vane" },
+        "west": { "uv": [0, 8, 1, 9], "texture": "#vane" },
+        "up": { "uv": [0, 8, 10, 9], "texture": "#vane" },
+        "down": { "uv": [0, 8, 10, 9], "texture": "#vane" }
+      }
+    },
+    {
+      "name": "vane_boom",
+      "from": [7.5, 13, 2],
+      "to": [8.5, 14, 14],
+      "faces": {
+        "north": { "uv": [9, 0, 10, 1], "texture": "#vane" },
+        "east": { "uv": [0, 0, 12, 1], "texture": "#vane" },
+        "south": { "uv": [9, 0, 10, 1], "texture": "#vane" },
+        "west": { "uv": [0, 0, 12, 1], "texture": "#vane" },
+        "up": { "uv": [0, 0, 12, 1], "texture": "#vane" },
+        "down": { "uv": [0, 0, 12, 1], "texture": "#vane" }
+      }
+    },
+    {
+      "name": "vane_arrow_tip",
+      "from": [7.5, 12.5, 1],
+      "to": [8.5, 14.5, 3],
+      "faces": {
+        "north": { "uv": [10, 2, 11, 4], "texture": "#vane" },
+        "east": { "uv": [10, 2, 12, 4], "texture": "#vane" },
+        "south": { "uv": [10, 2, 11, 4], "texture": "#vane" },
+        "west": { "uv": [10, 2, 12, 4], "texture": "#vane" },
+        "up": { "uv": [10, 2, 12, 3], "texture": "#vane" },
+        "down": { "uv": [10, 2, 12, 3], "texture": "#vane" }
+      }
+    },
+    {
+      "name": "vane_tail_fin",
+      "from": [7.5, 12, 12],
+      "to": [8.5, 15.5, 15],
+      "faces": {
+        "north": { "uv": [12, 0, 13, 3.5], "texture": "#vane" },
+        "east": { "uv": [12, 0, 15, 3.5], "texture": "#vane" },
+        "south": { "uv": [12, 0, 13, 3.5], "texture": "#vane" },
+        "west": { "uv": [12, 0, 15, 3.5], "texture": "#vane" },
+        "up": { "uv": [12, 0, 15, 1], "texture": "#vane" },
+        "down": { "uv": [12, 0, 15, 1], "texture": "#vane" }
+      }
+    }
+  ]
+}

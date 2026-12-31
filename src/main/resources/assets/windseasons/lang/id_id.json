@@ -1,0 +1,15 @@
+{
+  "block.windseasons.wind_vane": "Penunjuk Arah Angin",
+  "item.windseasons.wind_vane": "Penunjuk Arah Angin",
+  "season.windseasons.spring": "Musim Semi",
+  "season.windseasons.summer": "Musim Panas",
+  "season.windseasons.autumn": "Musim Gugur",
+  "season.windseasons.winter": "Musim Dingin",
+  "wind.windseasons.calm": "Tenang",
+  "wind.windseasons.light_breeze": "Sepoi-sepoi",
+  "wind.windseasons.breezy": "Berangin",
+  "wind.windseasons.strong": "Kencang",
+  "wind.windseasons.storm": "Badai",
+  "gui.windseasons.xaero_infodisplay_season": "Musim (Wind & Seasons)",
+  "gui.windseasons.xaero_infodisplay_wind": "Angin (Wind & Seasons)"
+}

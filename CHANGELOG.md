@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0+26.4.1
+Initial release of **Wind & Seasons** for Minecraft `26.4.1` (Fabric).
+
+### Highlights
+- **Dynamic Overworld Wind Engine:** Smooth directional drift, Ornstein-Uhlenbeck gusts, altitude scaling, and `O(1)` heightmap sky-exposure shelter detection.
+- **Physical Wind Gameplay:** Arrow/trident deflection, boat drift, storm push on exposed players & dropped items, campfire smoke plume bending, slanted rain/snow curtains, and the craftable **Wind Vane** Redstone block (`0–15` output).
+- **4-Season Cycle:** Spring, Summer, Autumn, and Winter with smooth cross-faded grass & foliage tints across Overworld biomes (including golden Autumn Birch & frosted Winter Spruce), Winter snow & freezing across precipitation biomes (`baseTemp <= 1.15`), natural Spring thaw, and seasonal crop modifiers with greenhouse shelter protection.
+- **Shader & Performance Friendly Client Visuals:** Thin wind streaks, canopy leaf gusts, tall grass rustles, snow/sand drift, spatial ambient audio, Sodium-safe atomic tint snapshots, 3-wave staggered chunk tint refreshes, throttled particle heightmap probes, and full `ParticleStatus` (`All` / `Decreased` / `Minimal`) support.
+- **Optional Xaero's Minimap Compatibility (`xaerominimap`):** Native `Season` and `Wind` Info Displays, 360° Beaufort-colored vector **Mini Wind Dial**, automatic standalone HUD hiding, and seasonal minimap terrain refresh with zero hard dependency.
+- **Admin Commands & Public API:** `/wind` and `/season` commands plus `WindApi` for external mod integration.

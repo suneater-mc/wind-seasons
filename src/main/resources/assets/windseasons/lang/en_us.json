@@ -1,0 +1,15 @@
+{
+  "block.windseasons.wind_vane": "Wind Vane",
+  "item.windseasons.wind_vane": "Wind Vane",
+  "season.windseasons.spring": "Spring",
+  "season.windseasons.summer": "Summer",
+  "season.windseasons.autumn": "Autumn",
+  "season.windseasons.winter": "Winter",
+  "wind.windseasons.calm": "Calm",
+  "wind.windseasons.light_breeze": "Light Breeze",
+  "wind.windseasons.breezy": "Breezy",
+  "wind.windseasons.strong": "Strong Wind",
+  "wind.windseasons.storm": "Gale / Storm",
+  "gui.windseasons.xaero_infodisplay_season": "Season (Wind & Seasons)",
+  "gui.windseasons.xaero_infodisplay_wind": "Wind (Wind & Seasons)"
+}

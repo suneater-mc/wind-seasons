@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.suneater.windseasons.mixin",
+  "plugin": "dev.suneater.windseasons.mixin.WindSeasonsMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AbstractArrowMixin",
+    "AbstractBoatMixin",
+    "BiomeSnowMixin",
+    "CampfireBlockMixin",
+    "CropBlockMixin",
+    "SnowLayerBlockMixin"
+  ],
+  "client": [
+    "BiomeClientColorMixin",
+    "BlockColorsMixin",
+    "CampfireSmokeWindMixin",
+    "FallingParticleWindMixin",
+    "ParticleWindMixin",
+    "WeatherEffectRendererMixin",
+    "compat.xaero.XaeroInfoDisplaysMixin",
+    "compat.xaero.XaeroMinimapRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

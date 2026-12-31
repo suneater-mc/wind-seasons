@@ -1,0 +1,20 @@
+{
+  "multipart": [
+    {
+      "when": { "facing": "north" },
+      "apply": { "model": "windseasons:block/wind_vane" }
+    },
+    {
+      "when": { "facing": "east" },
+      "apply": { "model": "windseasons:block/wind_vane", "y": 90 }
+    },
+    {
+      "when": { "facing": "south" },
+      "apply": { "model": "windseasons:block/wind_vane", "y": 180 }
+    },
+    {
+      "when": { "facing": "west" },
+      "apply": { "model": "windseasons:block/wind_vane", "y": 270 }
+    }
+  ]
+}

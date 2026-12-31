@@ -1,0 +1,16 @@
+# Local compileOnly dependency JARs (do not redistribute third-party All-Rights-Reserved mods)
+libs/
+
+# Gradle & IDE build/runtime outputs
+.gradle/
+build/
+run/
+release/
+out/
+.idea/
+.vscode/
+*.iml
+
+# OS junk
+.DS_Store
+Thumbs.db

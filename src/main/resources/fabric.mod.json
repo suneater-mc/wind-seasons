@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "windseasons",
+  "version": "${version}",
+  "name": "Wind & Seasons",
+  "description": "Lightweight physical wind, dynamic gusts, redstone wind vane, and 4-season cycle with seasonal colors, crops, winter snow & spring thaw.",
+  "authors": [
+    "suneater"
+  ],
+  "contact": {
+    "homepage": "https://github.com/suneater-mc/wind-seasons",
+    "sources": "https://github.com/suneater-mc/wind-seasons",
+    "issues": "https://github.com/suneater-mc/wind-seasons/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/windseasons/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.suneater.windseasons.WindSeasonsMod"
+    ],
+    "client": [
+      "dev.suneater.windseasons.client.WindSeasonsClient"
+    ]
+  },
+  "mixins": [
+    "windseasons.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "xaerominimap": "*"
+  }
+}
