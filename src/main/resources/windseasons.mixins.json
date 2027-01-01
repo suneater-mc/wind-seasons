@@ -10,12 +10,14 @@
     "BiomeSnowMixin",
     "CampfireBlockMixin",
     "CropBlockMixin",
+    "IceBlockMixin",
     "SnowLayerBlockMixin"
   ],
   "client": [
     "BiomeClientColorMixin",
     "BlockColorsMixin",
     "CampfireSmokeWindMixin",
+    "ClientLevelPrecipitationMixin",
     "FallingParticleWindMixin",
     "ParticleWindMixin",
     "WeatherEffectRendererMixin",

@@ -142,15 +142,15 @@ public final class WindSeasonManager {
 	}
 
 	private void tickSpringThaw(ServerLevel level, Season season) {
-		int samplesPerPlayer = season == Season.SPRING ? 12 : 16;
+		int samplesPerPlayer = season == Season.SPRING ? 24 : 28;
 		RandomSource rand = level.getRandom();
 		int seaLevel = level.getSeaLevel();
 		for (ServerPlayer player : level.players()) {
 			int px = player.getBlockX();
 			int pz = player.getBlockZ();
 			for (int i = 0; i < samplesPerPlayer; i++) {
-				int x = px + rand.nextIntBetweenInclusive(-32, 32);
-				int z = pz + rand.nextIntBetweenInclusive(-32, 32);
+				int x = px + rand.nextIntBetweenInclusive(-40, 40);
+				int z = pz + rand.nextIntBetweenInclusive(-40, 40);
 				int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
 				if (y < level.getMinY() || y >= level.getMaxY()) continue;
 
@@ -171,16 +171,22 @@ public final class WindSeasonManager {
 					BlockPos target = thawPos.immutable();
 					if (layers <= 1) {
 						level.removeBlock(target, false);
+						// If thin snow sat directly over seasonal river/lake ice, thaw the ice beneath as well
+						thawAbovePos.set(x, y - 1, z);
+						if (level.getBlockState(thawAbovePos).is(Blocks.ICE)
+							&& level.getBiome(thawAbovePos).value().warmEnoughToRain(thawAbovePos, seaLevel)
+						) {
+							level.setBlockAndUpdate(thawAbovePos.immutable(), Blocks.WATER.defaultBlockState());
+						}
 					} else {
 						level.setBlock(target, state.setValue(SnowLayerBlock.LAYERS, layers - 1), 3);
 					}
 				} else if (state.is(Blocks.ICE)) {
 					thawAbovePos.set(x, y + 1, z);
 					if (level.getBlockState(thawAbovePos).isAir()
-						&& rand.nextInt(3) == 0
 						&& level.getBiome(thawPos).value().warmEnoughToRain(thawPos, seaLevel)
 					) {
-						level.setBlock(thawPos.immutable(), Blocks.WATER.defaultBlockState(), 3);
+						level.setBlockAndUpdate(thawPos.immutable(), Blocks.WATER.defaultBlockState());
 					}
 				}
 			}

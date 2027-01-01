@@ -132,8 +132,8 @@ public final class WindParticleSpawner {
 				lastWinterBiomeX = bx;
 				lastWinterBiomeZ = bz;
 				MUTABLE_POS.set(bx, by, bz);
-				Biome biome = level.getBiome(MUTABLE_POS).value();
-				cachedWinterFlurryBiomeAllowed = biome.hasPrecipitation() && biome.getBaseTemperature() <= 1.25f;
+				Biome.Precipitation precip = level.getPrecipitationAt(MUTABLE_POS);
+				cachedWinterFlurryBiomeAllowed = precip == Biome.Precipitation.SNOW;
 			}
 			if (cachedWinterFlurryBiomeAllowed) {
 				spawnWinterFlurries(level, rand, px, py, pz, gwx, gwz, unitX, unitZ, perpX, perpZ, globalStrength);

@@ -18,7 +18,7 @@ A lightweight **Vanilla+** Fabric mod for **Minecraft 26.4.1** bringing physical
 ### 4-Season Cycle
 - **Spring → Summer → Autumn → Winter:** Smoothly cycles across configurable season lengths (`daysPerSeason`, default `7` Minecraft days per season).
 - **Climate-Aware Biome & Foliage Tinting:** Grass, foliage, and dry foliage shift smoothly across Overworld biomes (temperate, snowy, jungle, and gentler scaling in arid biomes), including vivid golden-amber **Birch** in Autumn and frosted **Spruce** in Winter.
-- **Winter Snowfall & Spring Thaw:** Precipitation turns to snow and water freezes across precipitation biomes with `baseTemperature <= 1.15` during Winter (excluding arid biomes like Deserts and Savannas), melting naturally back when Spring arrives.
+- **Winter Snowfall & Spring Thaw:** Precipitation turns to snow and water freezes across temperate biomes (`baseTemperature <= 1.15`) during Winter, with Savanna & Badlands receiving seasonal Spring/storm rain (plus rare thin Winter thunderstorm snowfall without freezing rivers), smooth dithered river transitions, and Deserts staying dry year-round—melting naturally back when Spring arrives.
 - **Crop Growth Modifiers:** Outdoor crop growth responds to the active season, while greenhouses / roof-sheltered farms retain protected growth rates in Winter.
 
 ### Redstone Wind Vane

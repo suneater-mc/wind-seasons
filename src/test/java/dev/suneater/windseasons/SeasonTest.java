@@ -1,5 +1,6 @@
 package dev.suneater.windseasons;
 
+import dev.suneater.windseasons.season.BiomeClimateHelper;
 import dev.suneater.windseasons.season.Season;
 import org.junit.jupiter.api.Test;
 
@@ -89,5 +90,64 @@ class SeasonTest {
 				}
 			}
 		}
+	}
+
+	@Test
+	void semiAridPrecipitationFollowsSpringAndThunderstormRules() {
+		assertEquals(
+			net.minecraft.world.level.biome.Biome.Precipitation.RAIN,
+			BiomeClimateHelper.resolveSemiAridPrecipitation(Season.SPRING, false, false)
+		);
+		assertEquals(
+			net.minecraft.world.level.biome.Biome.Precipitation.RAIN,
+			BiomeClimateHelper.resolveSemiAridPrecipitation(Season.SPRING, false, true)
+		);
+		assertEquals(
+			net.minecraft.world.level.biome.Biome.Precipitation.NONE,
+			BiomeClimateHelper.resolveSemiAridPrecipitation(Season.SUMMER, false, false)
+		);
+		assertEquals(
+			net.minecraft.world.level.biome.Biome.Precipitation.RAIN,
+			BiomeClimateHelper.resolveSemiAridPrecipitation(Season.SUMMER, false, true)
+		);
+		assertEquals(
+			net.minecraft.world.level.biome.Biome.Precipitation.NONE,
+			BiomeClimateHelper.resolveSemiAridPrecipitation(Season.AUTUMN, false, false)
+		);
+		assertEquals(
+			net.minecraft.world.level.biome.Biome.Precipitation.RAIN,
+			BiomeClimateHelper.resolveSemiAridPrecipitation(Season.AUTUMN, false, true)
+		);
+		assertEquals(
+			net.minecraft.world.level.biome.Biome.Precipitation.NONE,
+			BiomeClimateHelper.resolveSemiAridPrecipitation(Season.WINTER, true, false)
+		);
+		assertEquals(
+			net.minecraft.world.level.biome.Biome.Precipitation.SNOW,
+			BiomeClimateHelper.resolveSemiAridPrecipitation(Season.WINTER, true, true)
+		);
+	}
+
+	@Test
+	void transitionDitherBlendsSmoothlyAndDeterministically() {
+		for (int x = -8; x < 8; x++) {
+			for (int z = -8; z < 8; z++) {
+				assertTrue(BiomeClimateHelper.passesTransitionDither(x, z, 0.0f));
+				assertFalse(BiomeClimateHelper.passesTransitionDither(x, z, 1.0f));
+			}
+		}
+
+		int passHalf = 0;
+		for (int x = 0; x < 16; x++) {
+			for (int z = 0; z < 16; z++) {
+				boolean first = BiomeClimateHelper.passesTransitionDither(x, z, 0.5f);
+				boolean second = BiomeClimateHelper.passesTransitionDither(x, z, 0.5f);
+				assertEquals(first, second, "Dither must be deterministic per coordinate");
+				if (first) {
+					passHalf++;
+				}
+			}
+		}
+		assertTrue(passHalf > 80 && passHalf < 176, "Expected balanced ~50% dither, got " + passHalf + "/256");
 	}
 }

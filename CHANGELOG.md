@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2+26.4.1
+- **Savanna & Badlands Weather:** Added realistic seasonal precipitation for Savanna & Badlands biomes (rain in Spring & during thunderstorms, rare thin 1-layer snowfall during Winter thunderstorms without freezing rivers); Deserts stay dry year-round.
+- **Arid River & Smooth Transition Fix:** Prevented `river` and `beach` biomes cutting through Savanna, Badlands, and Deserts from freezing or snowing inappropriately, with deterministic patchy ice/snow transitions along Savanna/Badlands ↔ temperate borders.
+- **Faster Natural Spring Ice Thaw:** Added `IceBlockMixin` and upgraded `tickSpringThaw` so seasonal river and lake ice melts smoothly once Winter ends while preserving permanent cold-biome ice.
+
 ## 1.0.1+26.4.1
 - Removed storm wind push/drag on players for smoother movement during strong gales (wind physics on dropped items, arrows/tridents, boats, campfire smoke, and slanted rain/snow remain intact).
 - Minor server tick optimization by skipping `tickStormEntityPush` on non-item-scan ticks.
